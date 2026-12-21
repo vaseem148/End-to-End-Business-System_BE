@@ -1,0 +1,19 @@
+# Render Blueprint: one free web service in Frankfurt. The database is a free one at Neon, also in
+# Frankfurt; put its direct (not pooled) address into DATABASE_URL.
+services:
+  - type: web
+    name: mizan-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: MIZAN_JWT_SECRET
+        generateValue: true
+      - key: MIZAN_COOKIE_SECURE
+        value: "true"
+      - key: MIZAN_DEMO
+        value: "true"

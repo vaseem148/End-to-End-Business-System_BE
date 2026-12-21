@@ -1,0 +1,7 @@
+# For development: plain http on this computer, always with the demo company.
+mizan:
+  auth:
+    jwt-secret: local-development-only-secret-0123456789
+    cookie-secure: false
+  demo:
+    enabled: true

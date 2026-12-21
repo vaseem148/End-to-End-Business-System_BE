@@ -1,0 +1,79 @@
+spring:
+  application:
+    name: mizan
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    hikari:
+      maximum-pool-size: 10
+      # Neon sends an idle database to sleep; do not hold on to a dead connection.
+      max-lifetime: 240000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        order_updates: true
+        jdbc:
+          time_zone: UTC
+  flyway:
+    # Only the demo is ever wiped, see DemoCompany.
+    clean-disabled: false
+  jackson:
+    default-property-inclusion: non_null
+    factory:
+      constraints:
+        read:
+          # The longest order that the rules allow is a tenth of this.
+          max-document-length: 1000000
+          max-string-length: 10000
+  servlet:
+    multipart:
+      enabled: false
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  port: ${PORT:4012}
+  shutdown: graceful
+  forward-headers-strategy: native
+  error:
+    include-message: never
+    include-stacktrace: never
+  compression:
+    enabled: true
+    mime-types: application/json
+    min-response-size: 2KB
+  tomcat:
+    max-swallow-size: 1MB
+    max-http-form-post-size: 1MB
+
+management:
+  endpoints:
+    access:
+      default: none
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /api/openapi.json
+  swagger-ui:
+    enabled: true
+    path: /api/docs
+  default-produces-media-type: application/json
+  override-with-generic-response: false
+
+mizan:
+  auth:
+    jwt-secret: ${MIZAN_JWT_SECRET:}
+    cookie-secure: ${MIZAN_COOKIE_SECURE:true}
+  demo:
+    enabled: ${MIZAN_DEMO:false}
+    rebuild: ${MIZAN_DEMO_REBUILD:false}
+
+logging:
+  level:
+    org.flywaydb: warn
