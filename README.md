@@ -153,8 +153,8 @@ The same command brings an old demo up to today. [`Dockerfile`](Dockerfile) runs
 
 ## Limits
 
-- **Not tried yet:** there was no Docker on the machine where this was written. The steps of the Dockerfile were run by hand
-  on Windows, the image was not built. The Render blueprint has not been used either.
+- **Not tried yet:** the Render blueprint has not been used. The image is built by the CI, but has only run on Windows as
+  the same steps by hand.
 - **Not connected to anybody.** VAT return, salary file and electronic invoice are laid out like the real ones and are sent
   nowhere. No accredited service provider has validated the invoice, and no bank the salary file.
 - **One company, one currency, one VAT rate** besides the zero rate for exports. No reverse charge and no VAT on expenses that
